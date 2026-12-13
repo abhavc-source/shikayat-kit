@@ -1,0 +1,10 @@
+  body { margin:0; font:17px/1.65 Georgia, "Times New Roman", serif; color:#1d2430; background:#fff; }
+  main { max-width: 740px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { font-family: system-ui, sans-serif; font-size: 1.7rem; line-height:1.25; }
+  h2 { font-family: system-ui, sans-serif; font-size: 1.2rem; margin-top: 2em; }
+  table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: .95rem; }
+  th, td { border: 1px solid #d9dee6; padding: 8px; text-align: left; }
+  .cta { display:inline-block; background:#0b6e4f; color:#fff; padding:11px 18px; border-radius:7px; text-decoration:none; font-family: system-ui, sans-serif; }
+  .small { font-size:.85rem; color:#5b6575; font-family: system-ui, sans-serif; }
+  nav.more { font-family: system-ui, sans-serif; font-size:.95rem; margin-top:2.5em; border-top:1px solid #d9dee6; padding-top:1em; }
+  nav.more a { display:block; margin:.3em 0; color:#0b6e4f; }
