@@ -10,6 +10,10 @@ PAGES = [  # file, title, description
      'Wrong charges, failed UPI refunds, card fraud: the 30-day rule, the RBI Ombudsman scheme from July 2026 (up to ₹30 lakh), and when to use the consumer commission instead.'),
     ('builder-delay-complaint.html', 'Builder delayed possession? Consumer commission or RERA (India, 2026)',
      'Refund with interest or compensation for a delayed flat: how to choose between RERA and the consumer commission, which commission to file in, and what to ask for.'),
+    ('insurance-claim-rejected.html', 'Insurance claim rejected? Insurance Ombudsman and consumer court guide (India, 2026)',
+     'Health, motor or life claim rejected: the 30-day rule, the free Insurance Ombudsman for claims up to ₹50 lakh, and when to go to the consumer commission.'),
+    ('coaching-fee-refund.html', 'Coaching institute refund: how to get your fees back (India, 2026)',
+     'Left a coaching course midway? The 2024 guidelines on pro-rata refunds within 10 days, consumer commission orders, and how to claim your fees.'),
 ]
 NAV = '<nav class="more"><b>More guides</b>' + ''.join(
     f'<a href="{f}">{t.split(":")[0].split("?")[0]}</a>' for f, t, _ in PAGES) + '<a href="guide.html">How e-Daakhil filing works</a></nav>'
