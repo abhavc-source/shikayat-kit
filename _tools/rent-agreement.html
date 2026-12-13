@@ -1,0 +1,68 @@
+<form id="f">
+  <fieldset><legend>Landlord</legend>
+    <div class="row"><div><label for="lName">Full name</label><input id="lName" required></div>
+    <div><label for="lAddr">Address</label><input id="lAddr" required></div></div>
+  </fieldset>
+  <fieldset><legend>Tenant</legend>
+    <div class="row"><div><label for="tName">Full name</label><input id="tName" required></div>
+    <div><label for="tAddr">Permanent address</label><input id="tAddr" required></div></div>
+  </fieldset>
+  <fieldset><legend>The property and money</legend>
+    <label for="prop">Address of the flat or house being rented</label><input id="prop" required>
+    <div class="row"><div><label for="city">City</label><input id="city" required></div>
+    <div><label for="start">Start date</label><input id="start" type="date" required></div></div>
+    <div class="row"><div><label for="rent">Monthly rent (₹)</label><input id="rent" type="number" min="1" required></div>
+    <div><label for="dep">Security deposit (₹)</label><input id="dep" type="number" min="0" required></div></div>
+    <div class="row"><div><label for="due">Rent due by (day of month)</label><input id="due" type="number" min="1" max="28" value="5"></div>
+    <div><label for="notice">Notice period (months)</label><input id="notice" type="number" min="1" max="3" value="1"></div></div>
+    <div class="row"><div><label for="lock">Lock-in period (months, 0 for none)</label><input id="lock" type="number" min="0" max="11" value="0"></div>
+    <div><label for="hike">Rent increase on renewal (%)</label><input id="hike" type="number" min="0" max="20" value="5"></div></div>
+    <label for="maint">Who pays society maintenance?</label>
+    <select id="maint"><option value="the Landlord">Landlord</option><option value="the Tenant">Tenant</option></select>
+    <label for="items">Furniture and fittings provided (one per line, optional)</label>
+    <textarea id="items" placeholder="2 fans&#10;1 geyser&#10;Wardrobe in bedroom"></textarea>
+  </fieldset>
+  <button type="submit">Draft the agreement</button>
+</form>
+<section id="facts" class="card hidden"></section>
+<section class="card hidden" id="docWrap"><div id="doc" class="locked"></div></section>
+
+<script src="qrcode.js"></script>
+<script src="logic.js"></script>
+<script src="paywall.js"></script>
+<script>
+const $ = id => document.getElementById(id), v = id => $(id).value.trim(), esc = Paywall.esc;
+const fmt = x => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const start = new Date(v('start') + 'T00:00:00');
+  const end = new Date(start); end.setMonth(end.getMonth() + 11); end.setDate(end.getDate() - 1);
+  const items = v('items').split(/\n+/).filter(Boolean).map(esc);
+  const lock = Number(v('lock'));
+  $('facts').innerHTML = `<p class="warn">Print this on stamp paper (or an e-stamp) of the value your state requires; it differs by state. Agreements under 12 months usually don't have to be registered, but some states, such as Maharashtra, require leave and licence agreements to be registered whatever the term. Check your state's rule.</p>`;
+  $('facts').classList.remove('hidden');
+  $('doc').innerHTML = `
+    <h2>RENT AGREEMENT</h2>
+    <p>This Rent Agreement is made at ${esc(v('city'))} on ____________ between:</p>
+    <p><b>${esc(v('lName'))}</b>, residing at ${esc(v('lAddr'))} (the "Landlord"), and</p>
+    <p><b>${esc(v('tName'))}</b>, permanently residing at ${esc(v('tAddr'))} (the "Tenant").</p>
+    <p>The Landlord owns the premises at ${esc(v('prop'))} (the "Premises") and has agreed to let them to the Tenant on the following terms:</p>
+    <div id="rest">
+    <p><b>1. Term.</b> The tenancy is for 11 months, from ${fmt(start)} to ${fmt(end)}. It may be renewed by mutual written consent, with the rent increased by ${esc(v('hike'))}% on renewal.</p>
+    <p><b>2. Rent.</b> The Tenant shall pay a monthly rent of ${CC.inr(v('rent'))} on or before the ${esc(v('due'))}th of each month, by bank transfer or UPI to the Landlord's account. The Landlord shall issue a receipt on request.</p>
+    <p><b>3. Security deposit.</b> The Tenant has paid an interest-free security deposit of ${CC.inr(v('dep'))}. The Landlord shall refund it when the Tenant vacates and hands over the keys, after deducting any unpaid rent, unpaid bills, and the cost of repairing damage beyond normal wear and tear.</p>
+    <p><b>4. Charges.</b> The Tenant shall pay electricity, water, gas and internet charges for the tenancy period as per actual bills. Society maintenance charges shall be paid by ${esc($('maint').value)}. Property tax shall be paid by the Landlord.</p>
+    <p><b>5. Use.</b> The Premises shall be used only for residence by the Tenant and family. The Tenant shall not sub-let or part with possession of the Premises, or use them for any unlawful purpose.</p>
+    <p><b>6. Care and repairs.</b> The Tenant shall keep the Premises in good condition and make minor day-to-day repairs. Major and structural repairs shall be the Landlord's responsibility. The Tenant shall make no structural changes without the Landlord's written consent.</p>
+    <p><b>7. Inspection.</b> The Landlord may inspect the Premises at a reasonable time after giving the Tenant at least 24 hours' notice.</p>
+    <p><b>8. Notice and lock-in.</b> Either party may end this agreement by giving ${esc(v('notice'))} month(s)' written notice.${lock ? ` Neither party shall end it during the first ${lock} month(s) (the lock-in period), except for a breach by the other party; a party who leaves during the lock-in shall pay rent for the rest of it.` : ''}</p>
+    <p><b>9. Handover.</b> At the end of the tenancy the Tenant shall hand over vacant and peaceful possession of the Premises, with all fittings in the condition received, subject to normal wear and tear.</p>
+    ${items.length ? `<p><b>10. Fittings.</b> The Premises are let with the following items, which the Tenant shall return in good condition:</p><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+    <p>Signed by the parties on the date and at the place first written above.</p>
+    <table style="width:100%"><tr><td>____________________<br>LANDLORD<br>${esc(v('lName'))}</td><td style="text-align:right">____________________<br>TENANT<br>${esc(v('tName'))}</td></tr></table>
+    <p>Witnesses:<br>1. Name, address and signature: ____________________<br>2. Name, address and signature: ____________________</p>
+    </div>`;
+  Paywall.show({PRICE}, 'Rent agreement');
+  $('facts').scrollIntoView({ behavior: 'smooth' });
+});
+</script>

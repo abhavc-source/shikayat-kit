@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free rent receipt generator for HRA | Shikayat Kit</title>
+<meta name="description" content="Generate monthly rent receipts for HRA claims, free. Add landlord PAN, choose months, print or save as PDF.">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<header>
+  <p class="small"><a href="./">← All tools</a></p>
+  <h1>Rent receipt generator</h1>
+  <p class="lead">Monthly rent receipts for your HRA claim. Free: fill in once, print every month at once.</p>
+</header>
+<main>
+<form id="f">
+  <div class="row"><div><label for="tName">Tenant's name</label><input id="tName" required></div>
+  <div><label for="lName">Landlord's name</label><input id="lName" required></div></div>
+  <label for="prop">Address of the rented property</label><input id="prop" required>
+  <div class="row"><div><label for="rent">Monthly rent (₹)</label><input id="rent" type="number" min="1" required></div>
+  <div><label for="pan">Landlord's PAN (needed if rent is over ₹1 lakh a year)</label><input id="pan" maxlength="10" style="text-transform:uppercase"></div></div>
+  <div class="row"><div><label for="from">From month</label><input id="from" type="month" required></div>
+  <div><label for="to">To month</label><input id="to" type="month" required></div></div>
+  <label for="mode">Paid by</label>
+  <select id="mode"><option>UPI</option><option>bank transfer</option><option>cash</option><option>cheque</option></select>
+  <p><button type="submit">Make receipts</button></p>
+</form>
+<section id="facts" class="card hidden"></section>
+<section class="card hidden" id="docWrap"><div id="doc"></div></section>
+<section id="done" class="card hidden noprint"><button type="button" onclick="window.print()">Print or save as PDF</button></section>
+<style>.receipt { border:1px dashed #999; padding:14px; margin:0 0 14px; break-inside: avoid; }</style>
+
+<script src="logic.js"></script>
+<script src="paywall.js"></script>
+<script>
+const $ = id => document.getElementById(id), v = id => $(id).value.trim(), esc = Paywall.esc;
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const [fy, fm] = v('from').split('-').map(Number), [ty, tm] = v('to').split('-').map(Number);
+  const n = (ty - fy) * 12 + (tm - fm) + 1;
+  if (n < 1 || n > 24) { $('to').setCustomValidity('Pick 1 to 24 months'); $('to').reportValidity(); return; }
+  $('to').setCustomValidity('');
+  const rent = Number(v('rent')), pan = v('pan').toUpperCase();
+  const warns = [];
+  if (rent * 12 > 100000 && !pan) warns.push('Your rent is over ₹1 lakh a year, so your employer will ask for the landlord\'s PAN.');
+  if ($('mode').value === 'cash' && rent > 5000) warns.push('For cash payments over ₹5,000, the landlord should sign across a revenue stamp on each receipt.');
+  $('facts').innerHTML = warns.map(w => `<p class="warn">${w}</p>`).join('');
+  $('facts').classList.toggle('hidden', !warns.length);
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const m = new Date(fy, fm - 1 + i, 1);
+    const label = m.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    html += `<div class="receipt"><b>RENT RECEIPT</b> · ${label}<br>
+      Received from ${esc(v('tName'))} the sum of ${CC.inr(rent)} by ${esc($('mode').value)} as rent for ${label} for the property at ${esc(v('prop'))}.<br><br>
+      ${esc(v('lName'))}${pan ? ' (PAN: ' + esc(pan) + ')' : ''}<br>Landlord's signature: ____________</div>`;
+  }
+  $('doc').innerHTML = html;
+  $('docWrap').classList.remove('hidden'); $('done').classList.remove('hidden');
+  $('docWrap').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</main>
+<footer class="small">
+  <p><b>Not legal advice.</b> A self-help drafting tool. Nobody reviews your document; check every line before you use it.</p>
+  <p>Not affiliated with any government body. Rules last checked December 2026.</p>
+</footer>
+</body>
+</html>

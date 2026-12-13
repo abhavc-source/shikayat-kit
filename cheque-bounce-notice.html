@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheque bounce legal notice (Section 138) maker | Shikayat Kit</title>
+<meta name="description" content="Make a Section 138 cheque bounce notice in 5 minutes. Free deadline check (30-day notice, 15-day payment window). Full notice ready to send for ₹99.">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<header>
+  <p class="small"><a href="./">← All tools</a></p>
+  <h1>Cheque bounce notice maker</h1>
+  <p class="lead">For a cheque that came back unpaid. Fill in the details and get a legal demand notice under Section 138 of the Negotiable Instruments Act that you can send yourself.</p>
+</header>
+<main>
+<form id="f">
+  <fieldset><legend>You (the person who received the cheque)</legend>
+    <div class="row"><div><label for="pName">Full name</label><input id="pName" required></div>
+    <div><label for="pPhone">Mobile</label><input id="pPhone"></div></div>
+    <label for="pAddr">Address</label><input id="pAddr" required>
+  </fieldset>
+  <fieldset><legend>The person who gave the cheque</legend>
+    <label for="dName">Name (or company name)</label><input id="dName" required>
+    <label for="dAddr">Address</label><input id="dAddr" required>
+  </fieldset>
+  <fieldset><legend>The cheque</legend>
+    <div class="row"><div><label for="chqNo">Cheque number</label><input id="chqNo" required></div>
+    <div><label for="amt">Amount (₹)</label><input id="amt" type="number" min="1" required></div></div>
+    <div class="row"><div><label for="chqDate">Date on the cheque</label><input id="chqDate" type="date" required></div>
+    <div><label for="bank">Drawn on (bank and branch)</label><input id="bank" required></div></div>
+    <label for="why">What was the cheque for?</label>
+    <input id="why" required placeholder="e.g. repayment of a loan of ₹50,000 given on 2 March 2026">
+    <div class="row"><div><label for="presDate">Date you deposited it</label><input id="presDate" type="date" required></div>
+    <div><label for="memoDate">Date you got the bank's return memo</label><input id="memoDate" type="date" required></div></div>
+    <label for="reason">Reason given by the bank</label>
+    <select id="reason"><option>Funds Insufficient</option><option>Exceeds Arrangement</option><option>Payment Stopped by Drawer</option><option>Account Closed</option><option>Signature Differs</option></select>
+  </fieldset>
+  <button type="submit">Check my dates and draft the notice</button>
+</form>
+<section id="facts" class="card hidden" aria-live="polite"></section>
+<section class="card hidden" id="docWrap"><div id="doc" class="locked"></div></section>
+
+<script src="qrcode.js"></script>
+<script src="logic.js"></script>
+<script src="paywall.js"></script>
+<script>
+const $ = id => document.getElementById(id), v = id => $(id).value.trim(), esc = Paywall.esc;
+const day = 864e5, d = s => new Date(s + 'T00:00:00');
+const fmt = x => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const amt = CC.inr(v('amt'));
+  const lastNotice = new Date(d(v('memoDate')).getTime() + 30 * day);
+  const presentedLate = d(v('presDate')) - d(v('chqDate')) > 92 * day;
+  $('facts').innerHTML = `<h2 style="margin-top:0">Your deadlines</h2>
+    <div class="facts">
+      <div class="fact">Send the notice by<b>${fmt(lastNotice)}</b><span class="small">30 days from the return memo</span></div>
+      <div class="fact">They get<b>15 days</b><span class="small">to pay after they receive it</span></div>
+      <div class="fact">If they don't pay<b>1 month</b><span class="small">to file a complaint in the magistrate's court</span></div>
+    </div>
+    ${lastNotice < new Date() ? '<p class="warn">The 30-day window for the notice seems to have passed. A Section 138 case may no longer be possible, though you can still sue to recover the money. Speak to a lawyer.</p>' : ''}
+    ${presentedLate ? '<p class="warn">The cheque seems to have been deposited more than 3 months after its date. Cheques are valid for 3 months, so check this before sending.</p>' : ''}`;
+  $('facts').classList.remove('hidden');
+  $('doc').innerHTML = `
+    <h3>LEGAL NOTICE UNDER SECTION 138 OF THE NEGOTIABLE INSTRUMENTS ACT, 1881</h3>
+    <p>Date: ____________<br>By Registered Post A.D. / Speed Post</p>
+    <p>To,<br>${esc(v('dName'))}<br>${esc(v('dAddr'))}</p>
+    <p>From,<br>${esc(v('pName'))}<br>${esc(v('pAddr'))}${v('pPhone') ? '<br>Mobile: ' + esc(v('pPhone')) : ''}</p>
+    <p><b>Subject: Demand for payment of ${amt} against dishonoured cheque no. ${esc(v('chqNo'))}</b></p>
+    <div id="rest">
+    <p>1. You issued cheque no. ${esc(v('chqNo'))} dated ${fmt(d(v('chqDate')))} for ${amt}, drawn on ${esc(v('bank'))}, in my favour towards ${esc(v('why'))}, in discharge of a legally enforceable debt or liability.</p>
+    <p>2. I presented the cheque for payment on ${fmt(d(v('presDate')))}. It was returned unpaid with the remark "${esc($('reason').value)}", as informed to me by my bank by its return memo received on ${fmt(d(v('memoDate')))}.</p>
+    <p>3. By this notice I demand that you pay me the sum of ${amt} within 15 days of receiving it.</p>
+    <p>4. If you fail to pay within that time, I shall file a complaint against you under Section 138 read with Section 142 of the Negotiable Instruments Act, 1881, without further notice. The offence is punishable with imprisonment of up to two years, or a fine of up to twice the cheque amount, or both. I also reserve my right to recover the amount, with interest and costs, through civil proceedings.</p>
+    <p>Payment may be made to me at the address above.</p>
+    <p style="text-align:right">${esc(v('pName'))}</p>
+    <h3>BEFORE YOU SEND IT</h3>
+    <ol>
+      <li>Print two copies and sign both. Keep one.</li>
+      <li>Send it by Registered Post A.D. or Speed Post to the address above, and keep the receipt and tracking printout. Sending it by email or WhatsApp as well does no harm.</li>
+      <li>Keep the original cheque and the bank's return memo safe. You'll need both for the case.</li>
+      <li>Count 15 days from the day they receive the notice. If they don't pay, the complaint must be filed within the next one month.</li>
+    </ol>
+    </div>`;
+  Paywall.show(99, 'Cheque notice');
+  $('facts').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+<section id="pay" class="card hidden">
+  <h2 style="margin-top:0">Unlock the full document for ₹99</h2>
+  <div id="upiBox"></div>
+  <label for="utr">After paying, type the 12-digit UPI reference number (UTR) from your payment app</label>
+  <input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits">
+  <p><button type="button" id="unlock">Show the full document</button></p>
+  <p class="small">This runs on trust. We can't see your payment from here.</p>
+</section>
+<section id="done" class="card hidden noprint">
+  <p><b>Unlocked.</b> Print it, or choose "Save as PDF" as the printer. Check every line first.</p>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</section>
+</main>
+<footer class="small">
+  <p><b>Not legal advice.</b> A self-help drafting tool. Nobody reviews your document; check every line before you use it.</p>
+  <p>Not affiliated with any government body. Rules last checked December 2026.</p>
+</footer>
+</body>
+</html>

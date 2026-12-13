@@ -29,9 +29,9 @@ TPL = '''<!DOCTYPE html>
 </head>
 <body>
 <main>
-<p class="small"><a href="./">← Complaint builder</a></p>
+<p class="small"><a href="./">← All tools</a> · <a href="consumer-complaint.html">Complaint builder</a></p>
 {body}
-<p><a class="cta" href="./">Draft my complaint</a></p>
+<p><a class="cta" href="consumer-complaint.html">Draft my complaint</a></p>
 <p class="small">Not legal advice. General information only, last checked December 2026; rules change, so check the official sources before you act. Not affiliated with the Government of India, DGCA, RBI or e-Daakhil.</p>
 {nav}
 </main>
@@ -43,7 +43,7 @@ for f, title, desc in PAGES:
     body = open(os.path.join('_pages', f)).read().strip()
     open(f, 'w').write(TPL.format(title=title, desc=desc, body=body, nav=NAV))
 
-urls = ['', 'guide.html'] + [f for f, _, _ in PAGES]
+urls = ['', 'consumer-complaint.html', 'cheque-bounce-notice.html', 'rent-agreement.html', 'rent-receipt.html', 'guide.html'] + [f for f, _, _ in PAGES]
 base = 'https://abhavc-source.github.io/shikayat-kit/'
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{base}{u}</loc><lastmod>2026-12-13</lastmod></url>\n' for u in urls) + '</urlset>\n')

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer Complaint Builder for e-Daakhil | Shikayat Kit</title>
+<meta name="description" content="Draft a consumer court complaint for the District Commission in 10 minutes. Free check of the right commission, court fee and 2-year deadline. Full complaint, affidavit and checklist for ₹99.">
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#d9dee6; --brand:#0b6e4f; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  nav a { color: var(--brand); margin-right: 14px; }
+  form, .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px; }
+  fieldset { border:0; padding:0; margin:0 0 14px; }
+  legend { font-weight:600; margin-bottom:8px; }
+  label { display:block; font-size:.92rem; margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:7px; font:inherit; }
+  textarea { min-height: 96px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  button { background:var(--brand); color:#fff; border:0; border-radius:7px; padding:11px 18px; font:inherit; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .facts { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 600px) { .facts { grid-template-columns: 1fr; } }
+  .fact { border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .fact b { display:block; font-size:1.15rem; }
+  .warn { background:#fff4e5; border:1px solid #f0c27a; padding:10px; border-radius:8px; }
+  #doc { font-family: Georgia, "Times New Roman", serif; white-space: normal; }
+  #doc h2, #doc h3 { text-align:center; }
+  #doc p { text-align: justify; }
+  .locked { position:relative; max-height: 260px; overflow:hidden; }
+  .locked::after { content:""; position:absolute; inset: 120px 0 0 0; background: linear-gradient(rgba(255,255,255,0), #fff 70%); }
+  #pay img { display:block; margin: 10px 0; }
+  .small { font-size:.85rem; color:var(--muted); }
+  footer { padding: 24px 18px 40px; }
+  .hidden { display:none; }
+  @media print {
+    body { background:#fff; }
+    header, footer, form, #facts, #pay, .noprint { display:none !important; }
+    .card { border:0; padding:0; }
+    .locked { max-height:none; overflow:visible; }
+    .locked::after { display:none; }
+    .locked #rest { display:none; }
+    .pagebreak { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Consumer complaint builder</h1>
+  <p class="lead">For complaints against a seller, airline, bank, builder or service provider in an Indian consumer commission. Answer the questions and you'll get a complaint you can upload on e-Daakhil.</p>
+  <nav><a href="guide.html">How e-Daakhil filing works</a> <a href="flight-refund-complaint.html">Flight refunds</a> <a href="online-shopping-complaint.html">Online shopping</a> <a href="bank-complaint.html">Banks &amp; UPI</a> <a href="builder-delay-complaint.html">Builder delays</a> <a href="insurance-claim-rejected.html">Insurance claims</a> <a href="coaching-fee-refund.html">Coaching refunds</a></nav>
+</header>
+
+<main>
+<form id="f" autocomplete="on">
+  <fieldset>
+    <legend>About you</legend>
+    <div class="row">
+      <div><label for="cName">Full name</label><input id="cName" required></div>
+      <div><label for="cPhone">Mobile</label><input id="cPhone" inputmode="tel"></div>
+    </div>
+    <label for="cAddr">Full address</label><input id="cAddr" required>
+    <div class="row">
+      <div><label for="cDistrict">District you live in</label><input id="cDistrict" required></div>
+      <div><label for="cState">State</label><input id="cState" required></div>
+    </div>
+    <label for="cEmail">Email</label><input id="cEmail" type="email">
+  </fieldset>
+
+  <fieldset>
+    <legend>Who you are complaining against</legend>
+    <label for="oName">Company or person's name</label><input id="oName" required placeholder="e.g. XYZ Airlines Ltd.">
+    <label for="oAddr">Their address (registered office or the branch you dealt with)</label><input id="oAddr" required>
+  </fieldset>
+
+  <fieldset>
+    <legend>What happened</legend>
+    <label for="what">What did you buy or book?</label><input id="what" required placeholder="e.g. a washing machine, a flight from Delhi to Pune, a home loan">
+    <div class="row">
+      <div><label for="buyDate">Date you paid</label><input id="buyDate" type="date" required></div>
+      <div><label for="paid">Amount you paid (₹)</label><input id="paid" type="number" min="1" required></div>
+    </div>
+    <label for="kind">What kind of problem is it?</label>
+    <select id="kind">
+      <option value="deficiency in service">Poor or missing service (deficiency in service)</option>
+      <option value="defect in goods">Faulty product (defect in goods)</option>
+      <option value="unfair trade practice">Misleading claims or hidden charges (unfair trade practice)</option>
+    </select>
+    <label for="story">Describe what went wrong, in order</label>
+    <textarea id="story" required placeholder="Dates, what you were promised, what actually happened."></textarea>
+    <label for="causeDate">Date the problem happened (or the date they finally refused to fix it)</label>
+    <input id="causeDate" type="date" required>
+    <label for="tried">What you did to sort it out (complaints, ticket numbers, emails, legal notice)</label>
+    <textarea id="tried" placeholder="e.g. Raised ticket #4471 on 3 May; emailed on 10 May; no reply."></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>What you want</legend>
+    <div class="row">
+      <div><label for="refund">Refund or replacement value (₹)</label><input id="refund" type="number" min="0"></div>
+      <div><label for="comp">Compensation for loss and harassment (₹)</label><input id="comp" type="number" min="0"></div>
+    </div>
+    <label for="costs">Cost of filing this case (₹)</label><input id="costs" type="number" min="0" value="5000">
+    <label for="docs">Documents you have (one per line)</label>
+    <textarea id="docs" placeholder="Invoice dated ...&#10;Booking confirmation&#10;Email to customer care dated ..."></textarea>
+  </fieldset>
+
+  <button type="submit">Check my case and draft the complaint</button>
+  <p class="small">Nothing you type leaves your phone or computer. There's no account and no upload.</p>
+</form>
+
+<section id="facts" class="card hidden" aria-live="polite"></section>
+
+<section class="card hidden" id="docWrap">
+  <div id="doc" class="locked"></div>
+</section>
+
+<section id="pay" class="card hidden">
+  <h2 style="margin-top:0">Get the full complaint, affidavit and checklist for ₹99</h2>
+  <p>You get the complete complaint with prayer and verification, the supporting affidavit, and a document checklist, ready to print or save as PDF.</p>
+  <div id="upiBox"></div>
+  <label for="utr">After paying, type the 12-digit UPI reference number (UTR) from your payment app</label>
+  <input id="utr" inputmode="numeric" maxlength="12" placeholder="12 digits">
+  <p><button type="button" id="unlock">Show my full documents</button></p>
+  <p class="small">This runs on trust. We can't see your payment from here. If you can't afford ₹99, the free guide covers everything you need to write it yourself.</p>
+</section>
+
+<section id="done" class="card hidden noprint">
+  <p><b>Unlocked.</b> Use the button to print or save as PDF (choose "Save as PDF" as the printer). Check every line before you file.</p>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</section>
+</main>
+
+<footer class="small">
+  <p><b>Not legal advice.</b> This is a self-help drafting tool. We are not your lawyers, and nobody reviews your case. You are responsible for checking the facts, the commission and the deadline before filing. For free help, call the National Consumer Helpline on 1915.</p>
+  <p>Not affiliated with the Government of India, the e-Daakhil portal or any consumer commission. Fee and jurisdiction rules last checked December 2026.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="qrcode.js"></script>
+<script>
+// Set this to the payee UPI ID before going live.
+const UPI_ID = 'abhav.c-1@oksbi';
+const UPI_NAME = 'Shikayat Kit';
+const PRICE = 99;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras = s => esc(s).split(/\n+/).filter(Boolean);
+const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+function v(id) { return $(id).value.trim(); }
+
+function build() {
+  const paid = Number(v('paid'));
+  const com = CC.commission(paid);
+  const feeAmt = CC.fee(paid);
+  const last = CC.deadline(v('causeDate'));
+  const late = last < new Date();
+  const total = Number(v('refund') || 0) + Number(v('comp') || 0) + Number(v('costs') || 0);
+
+  $('facts').innerHTML = `
+    <h2 style="margin-top:0">Your case at a glance</h2>
+    <div class="facts">
+      <div class="fact">File in<b>${com.level} Commission</b><span class="small">${esc(v('cDistrict'))} or where the company does business</span></div>
+      <div class="fact">Court fee<b>${feeAmt ? CC.inr(feeAmt) : 'Nil'}</b><span class="small">based on ${CC.inr(paid)} paid</span></div>
+      <div class="fact">Last date to file<b>${last.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</b><span class="small">2 years from the problem</span></div>
+    </div>
+    ${late ? '<p class="warn">The two-year limit looks to have passed. You can still file with an application asking the Commission to condone the delay, but you must show a good reason for it.</p>' : ''}`;
+
+  const story = paras(v('story')).map(p => `<p>${p}</p>`).join('');
+  const tried = paras(v('tried')).map(p => `<p>${p}</p>`).join('') || '<p>The Complainant contacted the Opposite Party for a resolution, without result.</p>';
+  const docs = paras(v('docs'));
+  const docList = docs.length ? docs.map((d, i) => `<li>Annexure C-${i + 1}: ${d}</li>`).join('') : '<li>Annexure C-1: Proof of payment</li>';
+  const place = esc(v('cDistrict'));
+
+  const head = `
+    <h2>BEFORE THE ${com.name.toUpperCase()}${com.level === 'District' ? ', ' + place.toUpperCase() : com.level === 'State' ? ', ' + esc(v('cState')).toUpperCase() : ', NEW DELHI'}</h2>
+    <p style="text-align:center">Consumer Complaint No. ______ of ${new Date().getFullYear()}</p>
+    <p><b>IN THE MATTER OF:</b></p>
+    <p>${esc(v('cName'))}, residing at ${esc(v('cAddr'))}${v('cPhone') ? ', Mobile: ' + esc(v('cPhone')) : ''}${v('cEmail') ? ', Email: ' + esc(v('cEmail')) : ''}<br>… <b>Complainant</b></p>
+    <p style="text-align:center">VERSUS</p>
+    <p>${esc(v('oName'))}, ${esc(v('oAddr'))}<br>… <b>Opposite Party</b></p>
+    <h3>COMPLAINT UNDER SECTION 35 OF THE CONSUMER PROTECTION ACT, 2019</h3>
+    <p>The Complainant respectfully submits:</p>
+    <p>1. The Complainant is a consumer within the meaning of Section 2(7) of the Consumer Protection Act, 2019. On ${fmtDate(v('buyDate'))}, the Complainant paid ${CC.inr(paid)} to the Opposite Party for ${esc(v('what'))}, for personal use and not for any commercial purpose.</p>`;
+
+  const rest = `
+    <p><b>2. Facts of the case</b></p>${story}
+    <p><b>3. Steps taken by the Complainant</b></p>${tried}
+    <p>4. The acts and omissions of the Opposite Party described above amount to ${esc($('kind').value)} under the Consumer Protection Act, 2019, and have caused the Complainant financial loss, inconvenience and mental agony.</p>
+    <p><b>5. Cause of action.</b> The cause of action arose on ${fmtDate(v('buyDate'))}, when the payment was made, and again on ${fmtDate(v('causeDate'))}, and it continues as the grievance remains unresolved.</p>
+    <p><b>6. Jurisdiction.</b> The Complainant resides in ${place}, so this Commission has territorial jurisdiction under Section ${com.section} of the Act. The value of the goods or services paid as consideration is ${CC.inr(paid)}, which is within the pecuniary jurisdiction of this Commission.</p>
+    <p><b>7. Limitation.</b> This complaint is filed within two years from the date on which the cause of action arose, as required by Section 69 of the Act.</p>
+    <p><b>8. Fee.</b> ${feeAmt ? 'The prescribed fee of ' + CC.inr(feeAmt) + ' has been paid online.' : 'No fee is payable, as the consideration paid does not exceed ₹5,00,000.'}</p>
+    <p>9. The Complainant has not filed any other complaint on the same facts before any other forum or court.</p>
+    <p><b>PRAYER</b></p>
+    <p>The Complainant prays that this Commission may direct the Opposite Party to:</p>
+    <p>(a) pay ${CC.inr(v('refund'))} towards refund or replacement, with interest at a rate this Commission considers fit from the date of payment until realisation;<br>
+    (b) pay ${CC.inr(v('comp'))} as compensation for the loss, mental agony and harassment caused;<br>
+    (c) pay ${CC.inr(v('costs'))} as the cost of these proceedings; and<br>
+    (d) pass any other order that this Commission considers just.</p>
+    <p>Total claimed: ${CC.inr(total)}.</p>
+    <p>Place: ${place}<br>Date: ____________</p>
+    <p style="text-align:right">${esc(v('cName'))}<br>Complainant</p>
+    <p><b>VERIFICATION</b></p>
+    <p>I, ${esc(v('cName'))}, the Complainant, verify that paragraphs 1 to 9 above are true to my knowledge and belief, and that nothing material has been concealed. Verified at ${place} on ____________.</p>
+    <p style="text-align:right">${esc(v('cName'))}<br>Complainant</p>
+
+    <div class="pagebreak"></div>
+    <h3>AFFIDAVIT IN SUPPORT OF THE COMPLAINT</h3>
+    <p>I, ${esc(v('cName'))}, aged ____ years, son/daughter/wife of ______________, residing at ${esc(v('cAddr'))}, solemnly affirm and state:</p>
+    <p>1. I am the Complainant in this matter and know the facts of the case.</p>
+    <p>2. The contents of the accompanying complaint have been drafted on my instructions, and the facts stated in it are true and correct to my knowledge and belief.</p>
+    <p>3. The annexures filed with the complaint are true copies of their originals.</p>
+    <p style="text-align:right">DEPONENT</p>
+    <p><b>VERIFICATION:</b> Verified at ${place} on ____________ that the contents of this affidavit are true and correct to my knowledge, and nothing has been concealed.</p>
+    <p style="text-align:right">DEPONENT</p>
+
+    <div class="pagebreak"></div>
+    <h3>LIST OF DOCUMENTS</h3>
+    <ol style="list-style:none;padding:0">${docList}</ol>
+    <h3>FILING CHECKLIST</h3>
+    <ol>
+      <li>Read every paragraph and fix anything that is not exactly right. Fill in the blanks (age, relation, dates).</li>
+      <li>Sign the complaint and the verification. Sign the affidavit; the Commission may ask for it to be attested.</li>
+      <li>Scan everything as PDF, with each annexure as its own page set and numbered as listed above.</li>
+      <li>Register on e-Daakhil (edaakhil.nic.in) with your mobile and email, choose "${com.level} Commission" and your ${com.level === 'District' ? 'district' : 'state'}.</li>
+      <li>Upload the complaint, affidavit and annexures. ${feeAmt ? 'Pay the ' + CC.inr(feeAmt) + ' fee online on the portal.' : 'No fee is due for your case.'}</li>
+      <li>Note the filing number and watch for the hearing date by SMS and email.</li>
+      <li>Optional first step: a complaint to the National Consumer Helpline (1915) often gets a reply from the company without going to the Commission.</li>
+    </ol>`;
+
+  $('doc').innerHTML = head + `<div id="rest">${rest}</div>`;
+  ['facts', 'docWrap', 'pay'].forEach(id => $(id).classList.remove('hidden'));
+  $('doc').classList.add('locked');
+  $('done').classList.add('hidden');
+  showUpi();
+  $('facts').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showUpi() {
+  if (!UPI_ID) { $('upiBox').innerHTML = '<p class="warn">Payments open soon.</p>'; return; }
+  const link = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${PRICE}&cu=INR&tn=${encodeURIComponent('Complaint draft')}`;
+  const qr = qrcode(0, 'M'); qr.addData(link); qr.make();
+  $('upiBox').innerHTML = `${qr.createImgTag(5, 8, 'UPI QR code for ₹' + PRICE)}
+    <p><a href="${link}">Pay ₹${PRICE} with a UPI app</a> (on your phone) or scan the code. UPI ID: <b>${esc(UPI_ID)}</b></p>`;
+}
+
+$('f').addEventListener('submit', e => { e.preventDefault(); build(); });
+$('unlock').addEventListener('click', () => {
+  if (!/^\d{12}$/.test(v('utr'))) { $('utr').focus(); $('utr').setCustomValidity('Enter the 12-digit UTR'); $('utr').reportValidity(); return; }
+  $('utr').setCustomValidity('');
+  $('doc').classList.remove('locked');
+  $('pay').classList.add('hidden');
+  $('done').classList.remove('hidden');
+  $('done').scrollIntoView({ behavior: 'smooth' });
+});
+$('utr').addEventListener('input', () => $('utr').setCustomValidity(''));
+</script>
+</body>
+</html>
